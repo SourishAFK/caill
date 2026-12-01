@@ -293,7 +293,7 @@ function Subtitle({ text, dur }) {
 export function Film() {
   return <AbsoluteFill>
     <Paper>{SEGS.map((s, i) => <Sequence key={i} from={s.from} durationInFrames={s.dur} layout="none"><SceneView seg={s} /></Sequence>)}</Paper>
-    {TL.beats.filter(bt => bt.who === 'narr').map(bt => <Sequence key={'s' + bt.i} from={bt.start} durationInFrames={bt.dur}><Subtitle text={bt.say} dur={bt.dur} /></Sequence>)}
+    {TL.beats.filter(bt => bt.who === 'narr').map(bt => <Sequence key={'s' + bt.i} from={bt.start} durationInFrames={bt.dur}><Subtitle text={bt.sub || bt.say} dur={bt.dur} /></Sequence>)}
     <Audio src={staticFile('music.wav')} />
     {TL.beats.filter(bt => bt.voice).map(bt => <Sequence key={bt.i} from={bt.start} durationInFrames={bt.dur}><Audio src={staticFile(bt.voice)} /></Sequence>)}
   </AbsoluteFill>

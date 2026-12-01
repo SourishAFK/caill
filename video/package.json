@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "voice": "powershell -ExecutionPolicy Bypass -File voice.ps1 && node timeline.mjs && node music.mjs",
+    "voice": "node timeline.mjs && node music.mjs",
     "studio": "remotion studio src/index.jsx",
     "render": "remotion render src/index.jsx Film out/chaukas-film.mp4 --concurrency=3"
   },

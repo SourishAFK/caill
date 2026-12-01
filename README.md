@@ -6,7 +6,7 @@ Chaukas is a personal voice assistant for anyone with a phone and a SIM. Its fir
 
 It is built for people like my grandfather, who doesn't trust technology and doesn't know how to cut a call. Everything works **by voice alone**, in **Hindi, English and Hinglish**, with big Haan / Nahi buttons as a backup.
 
-**Pitch deck:** [docs/Chaukas-pitch-deck.pdf](docs/Chaukas-pitch-deck.pdf) · **Demo film source:** [video/](video/) (Remotion: marker-on-paper story, Windows Indian-English voices + Kokoro narration, synthesised score)
+**Pitch deck:** [docs/Chaukas-pitch-deck.pdf](docs/Chaukas-pitch-deck.pdf) · **Demo film source:** [video/](video/) (Remotion: marker-on-paper story, Kokoro voices in Hindi and English, synthesised score)
 
 ## Run it (one command)
 
@@ -29,7 +29,7 @@ Copy `.env.example` to `.env` to set them. Without Docker: `npm install && npm r
 
 The tester plays both people into one mic. The **"Speaking as caller / user"** toggle (or keys `C` / `U`) sets whose voice the mic is capturing. In a noisy room, type into the box under it instead.
 
-1. Tap **Demo profile → Save** (or **Bolkar setup karein** to set up entirely by voice).
+1. Tap **Demo profile → Save** (family numbers are optional) (or **Bolkar setup karein** to set up entirely by voice).
 2. Type any number, tap **Simulate unknown call**. The assistant asks *"Anjaan number hai, main baat kar loon?"*. Say **"haan"**.
 3. It greets the caller: *"Namaste, main Ramesh ji ka AI assistant hoon, aap kaun bol rahe hain aur kyun?"*
 4. As the **caller**: *"Papa, main Rahul bol raha hoon, accident ho gaya, jaldi 20,000 bhejo, kisi ko mat batana."*
