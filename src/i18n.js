@@ -106,12 +106,15 @@ const S = {
   sRecDone: ["Shukriya. Aapki awaaz encrypt karke rakhi hai, sirf aapki calls pe use hogi. Hatane ke liye boliye, 'meri awaaz delete karo'.", "शुक्रिया। आपकी आवाज़ एन्क्रिप्ट करके रखी है, सिर्फ़ आपकी कॉल्स पर इस्तेमाल होगी। हटाने के लिए बोलिए, 'मेरी आवाज़ डिलीट करो'।", "Thanks. Your voice is encrypted and used only on your calls. To remove it, say 'delete my voice'."],
   sDone: ['Setup ho gaya. Ab anjaan number se call aaye, toh pehle main baat karungi.', 'सेटअप हो गया। अब अनजान नंबर से कॉल आए, तो पहले मैं बात करूँगी।', 'All set. When an unknown number calls, I will talk first.'],
   script: ['Namaste, main apne parivaar ke saath rehta hoon. Subah main chai peeta hoon aur akhbaar padhta hoon. Shaam ko main park mein tehelta hoon aur doston se baatein karta hoon. Mujhe purane gaane sunna bahut pasand hai.', 'नमस्ते, मैं अपने परिवार के साथ रहता हूँ। सुबह मैं चाय पीता हूँ और अख़बार पढ़ता हूँ। शाम को मैं पार्क में टहलता हूँ और दोस्तों से बातें करता हूँ। मुझे पुराने गाने सुनना बहुत पसंद है।', 'Hello, I live with my family. In the morning I drink tea and read the newspaper. In the evening I walk in the park and chat with friends. I really enjoy listening to old songs.'],
-  f_name: ['Naam', 'नाम', 'Name'], f_lang: ['Bhasha', 'भाषा', 'Language'], f_contacts: ['Family ke 3 number', 'परिवार के 3 नंबर', '3 family contacts'],
+  f_name: ['Naam', 'नाम', 'Name'], f_lang: ['Bhasha', 'भाषा', 'Language'], f_contacts: ['Family ke number (optional)', 'परिवार के नंबर (वैकल्पिक)', 'Family numbers (optional)'],
   f_code: ['Family code word', 'परिवार का कोड वर्ड', 'Family code word'], f_voice: ['Meri awaaz (optional)', 'मेरी आवाज़ (वैकल्पिक)', 'My voice (optional)'],
   b_voiceSetup: ['Bolkar setup karein', 'बोलकर सेटअप करें', 'Set up by voice'], b_save: ['Save karein', 'सेव करें', 'Save'],
   b_rec: ['30 sec awaaz record karein', '30 सेकंड आवाज़ रिकॉर्ड करें', 'Record 30 sec voice'], b_delVoice: ['Awaaz delete karein', 'आवाज़ डिलीट करें', 'Delete my voice'],
   voiceSaved: ['Awaaz encrypted save hai', 'आवाज़ एन्क्रिप्टेड सेव है', 'Voice saved, encrypted'],
-  needAll: ['Naam, 3 number (10 ank) aur code word zaroori hain.', 'नाम, 3 नंबर (10 अंक) और कोड वर्ड ज़रूरी हैं।', 'Name, 3 numbers (10 digits) and a code word are required.'],
+  needAll: ['Naam aur code word zaroori hain. Family number dalein toh 10 ank ka ho.', 'नाम और कोड वर्ड ज़रूरी हैं। परिवार का नंबर डालें तो 10 अंक का हो।', 'Name and code word are required. Family numbers, if added, need 10 digits.'],
+  sFamilyAsk: ['Kya aap family ke number jodna chahenge? Scam call aaye toh main unhe bata dungi.', 'क्या आप परिवार के नंबर जोड़ना चाहेंगे? स्कैम कॉल आए तो मैं उन्हें बता दूँगी।', 'Would you like to add family numbers? I will alert them if a scam call comes.'],
+  sMore: ['Ek aur family number jodna hai?', 'एक और परिवार का नंबर जोड़ना है?', 'Add another family number?'],
+  n_scamSolo: ['Paise ya OTP bilkul mat dijiye. Call kaat dijiye.', 'पैसे या OTP बिल्कुल मत दीजिए। कॉल काट दीजिए।', "Don't give money or OTP. Hang up."],
 }
 const IDX = { hinglish: 0, hindi: 1, english: 2 }
 export const ORD = [['pehle', 'doosre', 'teesre'], ['पहले', 'दूसरे', 'तीसरे'], ['first', 'second', 'third']]

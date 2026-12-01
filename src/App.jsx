@@ -13,7 +13,9 @@ const fmt = n => { const d = digits(n).replace(/^91(?=\d{10}$)/, ''); return d.l
 const ago = ts => { const m = Math.round((Date.now() - ts) / 60000); return m < 1 ? 'now' : m < 60 ? `${m}m` : m < 1440 ? `${Math.round(m / 60)}h` : `${Math.round(m / 1440)}d` }
 const EMPTY = { name: '', lang: 'hinglish', contacts: [0, 1, 2].map(() => ({ name: '', number: '' })), code: '', voice: false, voiceId: null }
 const DEMO = { name: 'Ramesh', lang: 'hinglish', contacts: [{ name: 'Rahul', number: '9876543210' }, { name: 'Priya', number: '9123456780' }, { name: 'Sunil', number: '9988776655' }], code: 'neela aasmaan', voice: false, voiceId: null }
-const valid = p => p.name && p.code && skeleton(p.code).length >= 3 && p.contacts.every(c => c.name && phone10(c.number))
+// family numbers are optional; a row is either empty or complete
+const valid = p => p.name && p.code && skeleton(p.code).length >= 3 && p.contacts.every(c => (!c.name.trim() && !c.number.trim()) || (c.name.trim() && phone10(c.number)))
+const hasFamily = p => !!p?.contacts?.some(c => c.name && c.number)
 const PARSE = { yesno: yesNo, text: cleanText, phone: phone10, amount, txn, code: x => (skeleton(x).length >= 3 ? cleanText(x) : null) }
 const newCall = (number, outgoing, mode, lang) => ({
   number, outgoing, mode, lang, active: true, paused: false, connected: !outgoing, loopId: 0, lines: [], turns: 0, start: Date.now(), whispered: new Set(), source: '', prompt: false,
@@ -133,12 +135,15 @@ export default function App() {
     setDraft(d => ({ ...d, lang: lg })); setFocus('name')
     const name = await askSure('sName', 'text', {}, v => ['sNameOk', { x: v }])
     setDraft(d => ({ ...d, name }))
-    const contacts = []
-    for (let k = 0; k < 3; k++) {
+    const contacts = EMPTY.contacts.map(c => ({ ...c }))
+    setFocus('c0')
+    const addFamily = (await ask('sFamilyAsk')) === 'yes'
+    for (let k = 0; addFamily && k < 3; k++) {
+      if (k > 0 && (await ask('sMore')) !== 'yes') break
       setFocus('c' + k)
       const cn = await askSure('sCName', 'text', { n: ord(lg, k) }, v => ['sNameOk', { x: v }])
       const number = await askSure('sCNum', 'phone', { x: cn }, v => ['sNumOk', { d: spell(v) }])
-      contacts.push({ name: cn, number })
+      contacts[k] = { name: cn, number }
       setDraft(d => ({ ...d, contacts: d.contacts.map((c, i) => (i === k ? { name: cn, number } : c)) }))
     }
     setFocus('code')
@@ -160,7 +165,7 @@ export default function App() {
     return { voice: true, voiceId }
   }
   const recordFromForm = () => run(async () => { cancelFlows(); const v = await recordVoice(); setDraft(d => ({ ...d, ...v })); if (profileRef.current) saveProfile({ ...profileRef.current, ...v }) })
-  const saveForm = () => { if (!valid(draft)) return run(() => sayKey('needAll')); cancelFlows(); saveProfile({ ...draft, contacts: draft.contacts.map(c => ({ ...c, number: phone10(c.number) })) }); setScreen('home') }
+  const saveForm = () => { if (!valid(draft)) return run(() => sayKey('needAll')); cancelFlows(); saveProfile({ ...draft, contacts: draft.contacts.map(c => ({ name: c.name.trim(), number: phone10(c.number) || '' })) }); setScreen('home') }
   const deleteVoice = () => run(async () => {
     const p = profileRef.current
     if (p?.voiceId) await fetch('/api/voice/' + p.voiceId, { method: 'DELETE' }).catch(() => {})
@@ -353,9 +358,10 @@ export default function App() {
   // Speaks first, shows second.
   function showVerdict(c, v, why) {
     const lg = L(), reason = reasonOf(c.s, why)
-    const r = { v, reason, next: { show: t(lg, 'n_' + v), speak: tSpeak(lg, 'n_' + v) }, number: c.number, live: v === 'verified' && c.active }
+    const nk = v === 'scam' && !hasFamily(P()) ? 'n_scamSolo' : 'n_' + v
+    const r = { v, reason, next: { show: t(lg, nk), speak: tSpeak(lg, nk) }, number: c.number, live: v === 'verified' && c.active }
     setResult(r)
-    if (v === 'scam') { setFam({ number: c.number, reason: reason.show, at: Date.now() }); setFamCalling(false) }
+    if (v === 'scam' && hasFamily(P())) { setFam({ number: c.number, reason: reason.show, at: Date.now() }); setFamCalling(false) }
     run(async () => {
       const tok = token.current
       const spoken = say(`${t(lg, 'v_' + v)}. ${reason.show} ${r.next.show}`, `${tSpeak(lg, 'v_' + v)}। ${reason.speak} ${r.next.speak}`, { line: null })
@@ -551,7 +557,7 @@ export default function App() {
                 <p className="reason">{result.reason.show}</p>
                 <p className="next">{result.next.show}</p>
                 <div className="actions">
-                  {result.v === 'scam' && <><button className="primary" onClick={() => run(async () => { cancelFlows(); const p = sayKey('famTitle', { name: P_.name }); await sleep(400); setScreen('family'); await p })}>{T('b_family')}</button><button className="ghost" onClick={complaintFlow}>{T('b_lost')}</button></>}
+                  {result.v === 'scam' && <>{hasFamily(P_) && <button className="primary" onClick={() => run(async () => { cancelFlows(); const p = sayKey('famTitle', { name: P_.name }); await sleep(400); setScreen('family'); await p })}>{T('b_family')}</button>}<button className={hasFamily(P_) ? 'ghost' : 'primary'} onClick={complaintFlow}>{T('b_lost')}</button></>}
                   {result.v === 'unsure' && <><button className="primary" onClick={checkLast}>{T('b_check')}</button><button className="ghost" onClick={goHome}>{T('b_home')}</button></>}
                   {result.v === 'verified' && <><button className="primary" onClick={() => resume(false)}>{T('b_talk')}</button><button className="ghost" onClick={goHome}>{T('b_hang')}</button></>}
                 </div>
@@ -577,13 +583,13 @@ export default function App() {
 
           {screen === 'family' && (
             <div className="family">
-              <p className="muted">{T('famPhone')} · {P_.contacts[0].name}</p>
+              <p className="muted">{T('famPhone')}{P_.contacts[0]?.name ? ' · ' + P_.contacts[0].name : ''}</p>
               <h1 className="clock">{new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</h1>
               {fam && <div className="glass notif">
                 <div className="who"><Icon n="shield" /> Chaukas · {ago(fam.at)}</div>
                 <h2>{T('famTitle', { name: P_.name })}</h2>
                 <p>{fmt(fam.number)} · {fam.reason}</p>
-                <small>{T('famSent', { names: P_.contacts.map(x => x.name).join(', ') })}</small>
+                <small>{T('famSent', { names: P_.contacts.filter(x => x.name).map(x => x.name).join(', ') })}</small>
                 <button className={`primary ${famCalling ? 'pulse' : ''}`} onClick={() => setFamCalling(true)}><Icon n="phone" /> {famCalling ? T('calling') : T('b_callName', { name: P_.name })}</button>
               </div>}
               <button className="link light" onClick={goHome}>{T('b_home')}</button>
