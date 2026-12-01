@@ -1,0 +1,11 @@
+services:
+  chaukas:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      # All optional. Without them the app still starts: offline scam detector + browser voice.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY:-}
+      CLAUDE_MODEL: ${CLAUDE_MODEL:-claude-opus-5-5}
+    restart: unless-stopped
