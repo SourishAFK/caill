@@ -1,0 +1,17 @@
+{
+  "name": "chaukas-film",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "voice": "powershell -ExecutionPolicy Bypass -File voice.ps1 && node timeline.mjs && node music.mjs",
+    "studio": "remotion studio src/index.jsx",
+    "render": "remotion render src/index.jsx Film out/chaukas-film.mp4 --concurrency=3"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.524",
+    "@remotion/google-fonts": "^4.0.524",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.524"
+  }
+}

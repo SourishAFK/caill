@@ -1,0 +1,398 @@
+{
+ "fps": 30,
+ "total": 5323,
+ "beats": [
+  {
+   "scene": "title",
+   "hold": 3.6,
+   "cap": "This is my Dadu.",
+   "i": 0,
+   "start": 15,
+   "dur": 108,
+   "voice": null,
+   "vdur": 0
+  },
+  {
+   "scene": "title",
+   "hold": 4.4,
+   "cap": "He can't cut a call.\nHe doesn't trust phones.\nHe still picks up every single one.",
+   "i": 1,
+   "start": 123,
+   "dur": 132,
+   "voice": null,
+   "vdur": 0
+  },
+  {
+   "scene": "driver",
+   "hold": 4.6,
+   "cap": "Last month, our driver paid a stranger\nwho was pretending to be his father.",
+   "i": 2,
+   "start": 255,
+   "dur": 138,
+   "voice": null,
+   "vdur": 0
+  },
+  {
+   "scene": "worry",
+   "hold": 3.5,
+   "cap": "What if the next call is for Dadu?",
+   "i": 3,
+   "start": 393,
+   "dur": 105,
+   "voice": null,
+   "vdur": 0
+  },
+  {
+   "scene": "worry",
+   "hold": 3.6,
+   "cap": "So I built him a friend\nwho picks up first.",
+   "i": 4,
+   "start": 498,
+   "dur": 108,
+   "voice": null,
+   "vdur": 0
+  },
+  {
+   "scene": "ring",
+   "hold": 1.8,
+   "sfx": "ring",
+   "i": 5,
+   "start": 606,
+   "dur": 54,
+   "voice": null,
+   "vdur": 0
+  },
+  {
+   "scene": "ring",
+   "who": "chaukas",
+   "say": "Unjaan number hai. Mai baat kar loon?",
+   "show": "Anjaan number hai, main baat kar loon?",
+   "i": 6,
+   "start": 660,
+   "dur": 92,
+   "voice": "vo/line-07.wav",
+   "vdur": 83
+  },
+  {
+   "scene": "ring",
+   "who": "dadu",
+   "say": "Haan. Tum baat karo.",
+   "show": "Haan, tum baat karo.",
+   "gap": 0.6,
+   "i": 7,
+   "start": 752,
+   "dur": 88,
+   "voice": "vo/line-08.wav",
+   "vdur": 70
+  },
+  {
+   "scene": "call",
+   "who": "chaukas",
+   "say": "Namaste. Mai Dadu ji ka AI assistant hoon. Aap kaun bol rahe hain, aur kyun?",
+   "show": "Namaste, main Dadu ji ka AI assistant hoon. Aap kaun bol rahe hain aur kyun?",
+   "i": 8,
+   "start": 840,
+   "dur": 189,
+   "voice": "vo/line-09.wav",
+   "vdur": 180
+  },
+  {
+   "scene": "call",
+   "who": "scam",
+   "say": "Dadu! Mera accident ho gaya hai! Jaldi bees hazaar bhejo, kisi ko mat batana!",
+   "show": "Dadu! Mera accident ho gaya, jaldi ₹20,000 bhejo, kisi ko mat batana!",
+   "i": 9,
+   "start": 1029,
+   "dur": 168,
+   "voice": "vo/line-10.wav",
+   "vdur": 159
+  },
+  {
+   "scene": "call",
+   "who": "chaukas",
+   "say": "Agar aap sach mein family se hain, toh family ka code word bataiye.",
+   "show": "Agar aap sach mein family se hain, toh family ka code word bataiye.",
+   "i": 10,
+   "start": 1197,
+   "dur": 149,
+   "voice": "vo/line-11.wav",
+   "vdur": 140
+  },
+  {
+   "scene": "call",
+   "who": "scam",
+   "say": "Code word? Arre time nahi hai! Jaldi paise bhejo!",
+   "show": "Code word?! Arre time nahi hai, jaldi paise bhejo!",
+   "gap": 0.5,
+   "i": 11,
+   "start": 1346,
+   "dur": 117,
+   "voice": "vo/line-12.wav",
+   "vdur": 102
+  },
+  {
+   "scene": "verdict",
+   "who": "chaukas",
+   "say": "Dadu, scam ke nishaan mile. Yeh banda verify nahi hone de raha. Paise mat bhejiye.",
+   "show": "Scam ke nishaan mile. Yeh banda verify nahi hone de raha. Paise mat bhejiye.",
+   "gap": 0.8,
+   "i": 12,
+   "start": 1463,
+   "dur": 235,
+   "voice": "vo/line-13.wav",
+   "vdur": 211
+  },
+  {
+   "scene": "family",
+   "hold": 3.8,
+   "sfx": "ding",
+   "cap": "And my phone lit up\nbefore anything could go wrong.",
+   "i": 13,
+   "start": 1698,
+   "dur": 114,
+   "voice": null,
+   "vdur": 0
+  },
+  {
+   "scene": "family",
+   "who": "dadu",
+   "say": "Main bilkul theek hoon. Usne sab sambhaal liya.",
+   "show": "Main bilkul theek hoon. Usne sab sambhaal liya.",
+   "gap": 0.9,
+   "i": 14,
+   "start": 1812,
+   "dur": 139,
+   "voice": "vo/line-15.wav",
+   "vdur": 112
+  },
+  {
+   "scene": "moral",
+   "hold": 5,
+   "cap": "Dadu didn't have to learn technology.\nThis time, technology learned Dadu.",
+   "i": 15,
+   "start": 1951,
+   "dur": 150,
+   "voice": null,
+   "vdur": 0
+  },
+  {
+   "scene": "p2title",
+   "hold": 2.6,
+   "cap": "Part 2 · What I built",
+   "i": 16,
+   "start": 2101,
+   "dur": 78,
+   "voice": null,
+   "vdur": 0
+  },
+  {
+   "scene": "f-intro",
+   "who": "narr",
+   "say": "This is Chaukas: a voice-first assistant for anyone with a phone and a SIM. Hindi, English or Hinglish.",
+   "i": 17,
+   "start": 2179,
+   "dur": 198,
+   "voice": "vo/line-18.wav",
+   "vdur": 189
+  },
+  {
+   "scene": "f-setup",
+   "who": "narr",
+   "say": "Setup is a conversation: name, language, three family numbers and a secret code word. Numbers are read back, digit by digit.",
+   "i": 18,
+   "start": 2377,
+   "dur": 239,
+   "voice": "vo/line-19.wav",
+   "vdur": 230
+  },
+  {
+   "scene": "f-voice",
+   "who": "narr",
+   "say": "It can learn your voice from thirty seconds. Encrypted, used only on your calls, deleted when you say: meri awaaz delete karo.",
+   "i": 19,
+   "start": 2616,
+   "dur": 224,
+   "voice": "vo/line-20.wav",
+   "vdur": 215
+  },
+  {
+   "scene": "f-incoming",
+   "who": "narr",
+   "say": "Unknown number? It asks you first, and picks up only if you say haan.",
+   "i": 20,
+   "start": 2840,
+   "dur": 118,
+   "voice": "vo/line-21.wav",
+   "vdur": 109
+  },
+  {
+   "scene": "f-live",
+   "who": "narr",
+   "say": "You hear both sides with a live transcript, muted to the caller.",
+   "i": 21,
+   "start": 2958,
+   "dur": 106,
+   "voice": "vo/line-22.wav",
+   "vdur": 97
+  },
+  {
+   "scene": "f-brain",
+   "who": "narr",
+   "say": "Each caller turn, one AI call returns strict JSON: who they claim to be, what they want, how they pressure you. So it catches new scams, not just known scripts.",
+   "i": 22,
+   "start": 3064,
+   "dur": 287,
+   "voice": "vo/line-23.wav",
+   "vdur": 278
+  },
+  {
+   "scene": "f-verify",
+   "who": "narr",
+   "say": "Then it verifies: the family code word, or a check on the saved or official number.",
+   "i": 23,
+   "start": 3351,
+   "dur": 142,
+   "voice": "vo/line-24.wav",
+   "vdur": 133
+  },
+  {
+   "scene": "f-rules",
+   "who": "narr",
+   "say": "Code, not AI, decides. Red: scam signs. Amber: not sure, don't send money yet. Green: verified. It never says safe.",
+   "i": 24,
+   "start": 3493,
+   "dur": 237,
+   "voice": "vo/line-25.wav",
+   "vdur": 228
+  },
+  {
+   "scene": "f-takeover",
+   "who": "narr",
+   "say": "Say, mujhe baat karni hai, and it warns you, then hands over. Say, tum bhi suno, and it stays, whispering warnings only you hear.",
+   "i": 25,
+   "start": 3730,
+   "dur": 231,
+   "voice": "vo/line-26.wav",
+   "vdur": 222
+  },
+  {
+   "scene": "f-after",
+   "who": "narr",
+   "say": "Abhi wala call check karo, calls the number back to screen it. Paise chale gaye, builds your 1930 complaint, one question at a time, and alerts family.",
+   "i": 26,
+   "start": 3961,
+   "dur": 286,
+   "voice": "vo/line-27.wav",
+   "vdur": 277
+  },
+  {
+   "scene": "f-everyone",
+   "who": "narr",
+   "say": "Didn't catch you? It asks again, then shows giant yes and no buttons. Nothing is stored unless you say, report karo. One command runs it all.",
+   "i": 27,
+   "start": 4247,
+   "dur": 261,
+   "voice": "vo/line-28.wav",
+   "vdur": 252
+  },
+  {
+   "scene": "crowd",
+   "hold": 3,
+   "cap": "Everyone gets these calls.",
+   "i": 28,
+   "start": 4508,
+   "dur": 90,
+   "voice": null,
+   "vdur": 0
+  },
+  {
+   "scene": "montage",
+   "hold": 2.1,
+   "sfx": "ring",
+   "person": 0,
+   "i": 29,
+   "start": 4598,
+   "dur": 63,
+   "voice": null,
+   "vdur": 0
+  },
+  {
+   "scene": "montage",
+   "hold": 2.1,
+   "sfx": "ring",
+   "person": 1,
+   "i": 30,
+   "start": 4661,
+   "dur": 63,
+   "voice": null,
+   "vdur": 0
+  },
+  {
+   "scene": "montage",
+   "hold": 2.1,
+   "sfx": "ring",
+   "person": 2,
+   "i": 31,
+   "start": 4724,
+   "dur": 63,
+   "voice": null,
+   "vdur": 0
+  },
+  {
+   "scene": "montage",
+   "hold": 2.1,
+   "sfx": "ring",
+   "person": 3,
+   "i": 32,
+   "start": 4787,
+   "dur": 63,
+   "voice": null,
+   "vdur": 0
+  },
+  {
+   "scene": "montage",
+   "who": "chaukas",
+   "say": "Pehle, family ka code word bataiye.",
+   "show": "Pehle, family ka code word bataiye.",
+   "person": 4,
+   "sfx": "hangup",
+   "gap": 0.9,
+   "i": 33,
+   "start": 4850,
+   "dur": 110,
+   "voice": "vo/line-34.wav",
+   "vdur": 83
+  },
+  {
+   "scene": "tag",
+   "hold": 3.2,
+   "cap": "Don't hang up on unknown calls.\nHand them over.",
+   "i": 34,
+   "start": 4960,
+   "dur": 96,
+   "voice": null,
+   "vdur": 0
+  },
+  {
+   "scene": "tag",
+   "hold": 3.4,
+   "cap": "Tonight, set a family code word.",
+   "i": 35,
+   "start": 5056,
+   "dur": 102,
+   "voice": null,
+   "vdur": 0
+  },
+  {
+   "scene": "end",
+   "who": "narr",
+   "say": "Chaukas. Anjaan call? Chaukas se baat karwao.",
+   "gap": 2.2,
+   "i": 36,
+   "start": 5158,
+   "dur": 150,
+   "voice": "vo/line-37.wav",
+   "vdur": 84
+  }
+ ]
+}

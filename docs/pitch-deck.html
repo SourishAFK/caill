@@ -1,0 +1,102 @@
+﻿<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Chaukas · Pitch deck</title>
+<style>
+@page { size: 1280px 720px; margin: 0 }
+* { box-sizing: border-box; margin: 0 }
+body { font: 22px/1.45 'Segoe UI', Inter, system-ui, sans-serif; color: #17142e; background: #fff }
+.slide { width: 1280px; height: 720px; padding: 56px 72px; page-break-after: always; position: relative; overflow: hidden; background: linear-gradient(160deg, #fbfaff, #f1edff) }
+.slide::after { content: 'Chaukas'; position: absolute; right: 40px; bottom: 26px; font-size: 15px; font-weight: 700; color: #7c5cff }
+h1 { font-size: 64px; line-height: 1.05; letter-spacing: -.02em } h2 { font-size: 40px; margin-bottom: 22px; letter-spacing: -.01em }
+.k { color: #7c5cff; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; font-size: 15px; margin-bottom: 10px }
+ul { padding-left: 24px } li { margin: 7px 0 } b { color: #4b2fd6 }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px } .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px }
+.box { background: #fff; border: 1px solid #e3dcff; border-radius: 18px; padding: 14px 20px; font-size: 17.5px }
+.box h3 { font-size: 21px; margin-bottom: 6px }
+.red { border-left: 8px solid #e0383e } .amber { border-left: 8px solid #f0a202 } .green { border-left: 8px solid #1e9e57 }
+table { width: 100%; border-collapse: collapse; font-size: 17.5px } td, th { text-align: left; padding: 9px 10px; border-bottom: 1px solid #e3dcff; vertical-align: top } th { color: #7c5cff; font-size: 15px; text-transform: uppercase; letter-spacing: .08em }
+.big { font-size: 30px; font-weight: 700; line-height: 1.3 } .note { font-size: 15px; color: #6b6890; position: absolute; left: 72px; bottom: 24px }
+</style></head><body>
+
+<section class="slide" style="background:linear-gradient(150deg,#17142e,#3a2a8c)"><div style="color:#fff">
+  <p class="k" style="color:#c7b8ff">Wispr × Scaler hackathon · Round 2 prototype</p>
+  <h1>Chaukas</h1>
+  <p class="big" style="margin-top:18px;color:#e9e4ff">A voice-first AI that picks up unknown calls for you,<br>talks to the caller, and catches the scam.</p>
+  <p style="margin-top:28px;font-size:26px;color:#c7b8ff">"Anjaan number hai, main baat kar loon?"</p>
+  <p style="margin-top:60px;font-size:19px;color:#c7b8ff">Code: github.com/SourishAFK/chaukas · runs with <b style="color:#fff">docker compose up</b> on port 3000, no keys needed</p>
+</div></section>
+
+<section class="slide"><p class="k">1 · The problem</p><h2>Anyone with a phone can be one call away from losing everything</h2>
+  <div class="cols"><div><ul>
+    <li>Our driver paid a stranger who was <b>pretending to be his father</b>. My grandfather picks up every call, can't cut one, and trusts no app.</li>
+    <li>India lost about <b>₹22,845 crore</b> to cyber fraud in 2024, from <b>36 lakh+</b> financial fraud complaints (MHA reply in Parliament, 2025).</li>
+    <li>Scams are new every week: fake relatives, "digital arrest", KYC, courier, electricity cut-off, AI-cloned voices.</li>
+  </ul></div><div><ul>
+    <li><b>Spam lists</b> only know old numbers. Scammers rotate SIMs.</li>
+    <li><b>"Don't pick up"</b> fails: elders pick up, and real family also calls from new numbers.</li>
+    <li><b>Apps and settings</b> fail the people most at risk: they can't read small text or navigate menus.</li>
+    <li>What works is what a smart family member does: <b>answer, ask, verify</b>.</li>
+  </ul></div></div></section>
+
+<section class="slide"><p class="k">2 · The solution</p><h2>A personal voice assistant that screens the call, out loud</h2>
+  <div class="three">
+    <div class="box"><h3>1. Asks first</h3>Unknown number? It asks "main baat kar loon?" and answers only on "haan".</div>
+    <div class="box"><h3>2. Talks to the caller</h3>"Namaste, main Dadu ji ka AI assistant hoon, aap kaun bol rahe hain aur kyun?" You hear both sides, muted.</div>
+    <div class="box"><h3>3. Understands any story</h3>One LLM call per caller turn returns strict JSON: claimed identity, asks (money, OTP, access, details, secrecy), pressure (urgency, threats, fear, rewards, emotion).</div>
+    <div class="box"><h3>4. Verifies</h3>Family claim: the family code word, matched on the phone and never sent to the AI. Others: a check on the saved or official number.</div>
+    <div class="box"><h3>5. Code decides</h3>Rules, not the model, give the verdict. Spoken first, then a big card with one reason and one next step.</div>
+    <div class="box"><h3>6. Has your back after</h3>"Mujhe baat karni hai" to take over, "tum bhi suno" for whispered warnings, family alert, 1930 complaint.</div>
+  </div></section>
+
+<section class="slide"><p class="k">3 · Why it catches new scams</p><h2>Every scam needs two things. Verification is what it can't survive.</h2>
+  <div class="cols"><div>
+    <p>Every script, old or new, wants something (money, OTP, access, details, secrecy) and pushes (urgency, fear, threats, rewards, emotion). The LLM extracts these from <b>meaning</b>, not keywords, in Hindi, English and Hinglish.</p>
+    <p style="margin-top:16px">Then Chaukas asks for what only the real person knows. Real family answers easily. Scammers <b>push back</b>, and pushback itself is a scam sign.</p>
+    <p style="margin-top:16px">It never says "safe".</p>
+  </div><div style="display:grid;gap:14px">
+    <div class="box red"><h3>Scam ke nishaan mile</h3>ask + pressure from an unverified caller · a "bank" not calling from a 1600 number · a "government official" asking for money · a failed family check · any pushback</div>
+    <div class="box amber"><h3>Pakka nahi, abhi paise mat bhejiye</h3>anything that isn't clearly one or the other</div>
+    <div class="box green"><h3>Verified</h3>verified identity and no pressure</div>
+  </div></div></section>
+
+<section class="slide"><p class="k">4 · Who it is for</p><h2>Built for my Dadu, useful for everyone with a SIM</h2>
+  <div class="cols"><div><ul>
+    <li><b>~1.15 billion</b> mobile connections in India (TRAI): the whole market gets these calls.</li>
+    <li><b>~15 crore</b> people aged 60+ today, about 19 crore by 2031 (MoSPI, Elderly in India): the most targeted, the least served.</li>
+    <li>First-time and low-literacy phone users, drivers, domestic workers, small shopkeepers.</li>
+    <li>The buyer is the <b>grandchild</b>: they set it up in two minutes and get the family alert.</li>
+  </ul></div><div><ul>
+    <li><b>Voice only</b>: setup, screening, takeover, complaint. No reading required.</li>
+    <li>Misheard? "Maaf kijiye, phir se boliye?" once, then giant Haan / Nahi buttons, spoken aloud.</li>
+    <li>Accepts haan, haanji, theek hai, nahi, mat. Reads every number back digit by digit.</li>
+    <li>Replies always in the user's language: Hindi, English or Hinglish, with regional accents.</li>
+  </ul></div></div>
+  <p class="note">Market figures are rounded from public sources; see TRAI subscription reports, MoSPI "Elderly in India", and MHA replies on NCRP data.</p></section>
+
+<section class="slide"><p class="k">5 · What it depends on, and what if it breaks</p><h2>Every dependency has a fallback that already works</h2>
+  <table><tr><th>Service</th><th>Used for</th><th>If it gets costly or stops working</th></tr>
+    <tr><td><b>Claude</b> (Anthropic)</td><td>One call per caller turn → strict JSON + the next line</td><td>Swap the model with one env var (Haiku 5.5 is ~40× cheaper). If unreachable, the built-in offline detector takes over. Verdicts are code, so they never depend on the model.</td></tr>
+    <tr><td><b>Web Speech API</b> (browser)</td><td>Speech-to-text (hi-IN, en-IN) and speech output</td><td>Free today. Fallbacks: typed input, big Haan / Nahi buttons. Next: on-device Indic speech models.</td></tr>
+    <tr><td><b>ElevenLabs</b> (optional)</td><td>Voice clone from a 30 s sample for a seamless takeover</td><td>Off by default; the browser voice is used. The sample stays AES-GCM encrypted on the phone and is deleted on command.</td></tr>
+    <tr><td><b>Telephony</b> (launch)</td><td>Forward unknown calls from any SIM to Chaukas</td><td>Multiple providers (Exotel, Plivo, Twilio); only unknown numbers are routed, which keeps minutes low.</td></tr>
+  </table>
+  <p style="margin-top:18px;font-size:19px">AI cost per screened call (about 6 caller turns): roughly <b>₹0.1 on Haiku 5.5</b> to <b>₹4.5 on Opus 5.5</b>. Telephony minutes, not AI, are the main cost.</p></section>
+
+<section class="slide"><p class="k">6 · Launch plan</p><h2>Grow through families, not app stores</h2>
+  <div class="cols"><div><ul>
+    <li><b>Pilot (month 1)</b>: 100 families from our own circle: drivers, building staff, our grandparents. Measure scams stopped and how often elders hand calls over.</li>
+    <li><b>Built-in loop</b>: every setup adds 3 family contacts, who get alerts and learn the code word, and many set it up for their own parents.</li>
+    <li><b>The ritual</b>: "Tonight, set a family code word." A shareable WhatsApp card spreads the habit even before the app.</li>
+  </ul></div><div><ul>
+    <li><b>Community drives</b>: RWAs, senior citizen clubs, temples and gurudwaras, police cyber-cell awareness camps (1930).</li>
+    <li><b>Partners</b>: banks and telecom operators bundle Chaukas as fraud protection; banks get fewer fraud claims.</li>
+    <li><b>Pricing</b>: free for one family; ₹49 / month for the voice clone and the always-on line; B2B2C through banks and telcos.</li>
+    <li><b>Next</b>: call forwarding so it works on feature phones, then Tamil, Bengali, Marathi and Telugu.</li>
+  </ul></div></div></section>
+
+<section class="slide" style="background:linear-gradient(150deg,#17142e,#3a2a8c)"><div style="color:#fff">
+  <p class="k" style="color:#c7b8ff">The habit we want to create</p>
+  <h1 style="font-size:58px">Don't hang up on unknown calls.<br>Hand them over.</h1>
+  <p class="big" style="margin-top:30px;color:#e9e4ff">Dadu didn't have to learn technology.<br>This time, technology learned Dadu.</p>
+  <p style="margin-top:46px;font-size:22px;color:#c7b8ff">Tonight, set a family code word. · github.com/SourishAFK/chaukas</p>
+</div></section>
+</body></html>

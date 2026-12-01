@@ -6,6 +6,8 @@ Chaukas is a personal voice assistant for anyone with a phone and a SIM. Its fir
 
 It is built for people like my grandfather, who doesn't trust technology and doesn't know how to cut a call. Everything works **by voice alone**, in **Hindi, English and Hinglish**, with big Haan / Nahi buttons as a backup.
 
+**Pitch deck:** [docs/Chaukas-pitch-deck.pdf](docs/Chaukas-pitch-deck.pdf) · **Demo film source:** [video/](video/) (Remotion: marker-on-paper story, Windows Indian-English voices + Kokoro narration, synthesised score)
+
 ## Run it (one command)
 
 ```bash
