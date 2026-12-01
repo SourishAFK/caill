@@ -279,7 +279,7 @@ export default function App() {
       s.who = res.claimed_identity || s.who
       s.asks = [...new Set([...s.asks, ...res.asks])]
       s.pressure = [...new Set([...s.pressure, ...res.pressure])]
-      s.pushback ||= res.pushback
+      s.pushback ||= res.pushback && s.verifyAsked // only pushback against a check we actually asked for counts
     }
     if (s.code === 'asked') { if (hit) s.code = 'pass'; else if (++s.codeTries >= 2) s.code = 'fail' }
     force()

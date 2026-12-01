@@ -81,7 +81,7 @@ export function verdict(s) {
   const verified = s.code === 'pass' || s.callback === 'ok'
   if (s.code === 'fail') return ['scam', 'r_code_fail']
   if (s.callback === 'fail') return ['scam', 'r_callback_fail']
-  if (s.pushback && s.verifyAsked) return ['scam', 'r_pushback']
+  if (s.pushback && s.verifyAsked && !verified) return ['scam', 'r_pushback'] // passing the check beats earlier grumbling
   if (s.type === 'government' && s.asks.includes('money')) return ['scam', 'r_gov_money']
   if (s.type === 'financial' && !is1600(s.number)) return ['scam', 'r_not1600']
   if (s.asks.length && s.pressure.length && !verified) return ['scam', 'r_ask_pressure']

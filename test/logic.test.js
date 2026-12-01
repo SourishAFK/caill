@@ -61,6 +61,13 @@ test('flow: fake son asks money with emotion -> code word first, wrong twice -> 
   assert.equal(nextStep(S({ turns: 6 })), 'end')
 })
 
+test('right code word on the 2nd try is not a scam, even after some grumbling', () => {
+  const s = S({ type: 'family', asks: ['money'], pressure: ['urgency'], verifyAsked: true, pushback: true, code: 'pass', codeTries: 1 })
+  assert.deepEqual(verdict(s), ['unsure', 'u_pressure'])
+  assert.equal(nextStep(s), 'end')
+  assert.deepEqual(verdict({ ...s, pressure: [] }), ['verified', 'v_code_ok'])
+})
+
 test('offline analyser catches a digital-arrest story', () => {
   const r = offlineTurn([{ who: 'caller', text: 'Main CBI officer bol raha hoon, aapke naam pe drugs ka case hai, turant 50000 jama karo warna arrest' }])
   assert.equal(r.identity_type, 'government')
