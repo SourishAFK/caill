@@ -84,7 +84,7 @@ export default async function api(req, res, next) {
 
     if (url === '/api/voice' && req.method === 'POST') { // instant voice clone from the 30 s sample
       const fd = new FormData()
-      fd.append('name', 'chaukas-user-' + Date.now())
+      fd.append('name', 'caill-user-' + Date.now())
       fd.append('files', new Blob([await body(req, 10e6)], { type: req.headers['content-type'] || 'audio/webm' }), 'sample.webm')
       const r = await xi('/voices/add', { method: 'POST', body: fd })
       const j = await r.json()

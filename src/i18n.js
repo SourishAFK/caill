@@ -93,7 +93,7 @@ const S = {
   famSent: ['Alert bheja: {names}', 'अलर्ट भेजा: {names}', 'Alert sent to: {names}'],
   famPhone: ['Family ka phone', 'परिवार का फ़ोन', "Family member's phone"],
   // setup
-  sLang: ['Namaste! Main Chaukas hoon, aapki AI assistant. Aap Hindi, English, ya Hinglish, kis bhasha mein baat karenge?', 'नमस्ते! मैं चौकस हूँ, आपकी AI असिस्टेंट। आप हिंदी, इंग्लिश, या हिंग्लिश, किस भाषा में बात करेंगे?', 'Hello! I am Chaukas, your AI assistant. Hindi, English or Hinglish, which language do you prefer?'],
+  sLang: ['Namaste! Main cAIll hoon, aapki AI assistant. Aap Hindi, English, ya Hinglish, kis bhasha mein baat karenge?', 'नमस्ते! मैं आपकी AI असिस्टेंट हूँ। आप हिंदी, इंग्लिश, या हिंग्लिश, किस भाषा में बात करेंगे?', 'Hello! I am cAIll, your AI call assistant. Hindi, English or Hinglish, which language do you prefer?'],
   sName: ['Aapka naam kya hai?', 'आपका नाम क्या है?', 'What is your name?'],
   sNameOk: ['Naam {x}, sahi?', 'नाम {x}, सही?', '{x}. Is that right?'],
   sCName: ['Family ke {n} sadasya ka naam boliye.', 'परिवार के {n} सदस्य का नाम बोलिए।', 'Say the name of your {n} family contact.'],

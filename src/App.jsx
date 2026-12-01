@@ -407,7 +407,7 @@ export default function App() {
   return (
     <div className="stage">
       <aside className="demo">
-        <div className="brand"><Icon n="shield" /> Chaukas <span>voice-first scam call guard</span></div>
+        <div className="brand"><Icon n="shield" /> cAIll <span>voice-first scam call guard</span></div>
         <div className="seg" role="radiogroup" aria-label="Mic captures">
           <span>Mic is</span>
           <button className={speaker === 'caller' ? 'on caller' : ''} onClick={() => setSpeaker('caller')}>Speaking as caller <kbd>C</kbd></button>
@@ -437,7 +437,7 @@ export default function App() {
         <main className={`screen s-${screen}`} key={screen}>
           {screen === 'setup' && (
             <div className="pad scroll">
-              <h1 className="title">Chaukas</h1>
+              <h1 className="title">cAIll</h1>
               <p className="sub">{T('tagline')}</p>
               <button className={`hero-mic ${status}`} onClick={setupByVoice}><Icon n="mic" /> {T('b_voiceSetup')}</button>
               {caption && <p className="caption">“{caption}”</p>}
@@ -494,7 +494,7 @@ export default function App() {
               <div className="ring"><span /><span /></div>
               {inc.card && (
                 <div className="glass askcard">
-                  <div className="who"><Icon n="shield" /> Chaukas</div>
+                  <div className="who"><Icon n="shield" /> cAIll</div>
                   <p className="q">{T('askTake')}</p>
                   <div className="yn"><button className="yes" onClick={() => pick('yes')}>{T('yes')}</button><button className="no" onClick={() => pick('no')}>{T('no')}</button></div>
                 </div>)}
@@ -586,7 +586,7 @@ export default function App() {
               <p className="muted">{T('famPhone')}{P_.contacts[0]?.name ? ' · ' + P_.contacts[0].name : ''}</p>
               <h1 className="clock">{new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</h1>
               {fam && <div className="glass notif">
-                <div className="who"><Icon n="shield" /> Chaukas · {ago(fam.at)}</div>
+                <div className="who"><Icon n="shield" /> cAIll · {ago(fam.at)}</div>
                 <h2>{T('famTitle', { name: P_.name })}</h2>
                 <p>{fmt(fam.number)} · {fam.reason}</p>
                 <small>{T('famSent', { names: P_.contacts.filter(x => x.name).map(x => x.name).join(', ') })}</small>

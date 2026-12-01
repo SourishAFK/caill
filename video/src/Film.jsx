@@ -17,7 +17,7 @@ const Screen = ({ lines, at }) => lines.map(([t, y, o = {}], i) => <Hand key={i}
 const CallCard = ({ at, q = 'Anjaan number hai, main baat kar loon?', buttons = true }) => <g>
   <Ink d={rr(8, 250, 278, 250, 26)} at={at} dur={12} w={5} color={VIOLET} fill="#f1edff" />
   <Ink d={ICON.shield(40, 286, 0.32)} at={at + 6} dur={8} w={4} color={VIOLET} />
-  <Hand x={64} y={298} at={at + 8} size={24} weight={700} color={VIOLET}>Chaukas</Hand>
+  <Hand x={64} y={298} at={at + 8} size={24} weight={700} color={VIOLET}>cAIll</Hand>
   <Hand x={26} y={346} at={at + 12} size={28} weight={700}>{wrap(q, 18)}</Hand>
   {buttons && <><Btn x={22} y={430} w={118} h={52} label="Haan" color={GREEN} at={at + 22} /><Btn x={154} y={430} w={118} h={52} label="Nahi" color={RED} at={at + 26} /></>}
 </g>
@@ -56,7 +56,7 @@ const SCENES = {
     <Svg>
       <DaduBody x={60} y={170} w={430} at={10} />
       {b[2] && <Bubble x={520} y={210} w={460} h={110} at={b[2].at} text={b[2].show} label="Dadu" tail="left" />}
-      {b[1] && <Bubble x={520} y={400} w={470} h={190} at={b[1].at + 4} size={32} text={b[1].show} label="Chaukas → Dadu" labelColor={VIOLET} stroke={VIOLET} fill="#f6f3ff" />}
+      {b[1] && <Bubble x={520} y={400} w={470} h={190} at={b[1].at + 4} size={32} text={b[1].show} label="cAIll → Dadu" labelColor={VIOLET} stroke={VIOLET} fill="#f6f3ff" />}
       <Phone x={375} y={740} at={4} shake={f < (b[2]?.at ?? 999) ? 7 : 0}>
         <Screen at={14} lines={[['Anjaan number', 60, { a: 'middle', x: 147, size: 26 }], ['+91 70119 48215', 112, { a: 'middle', x: 147, size: 34, b: 1 }]]} />
         {f > 14 && <><Ink d={circ(147, 190, 22)} at={20} dur={10} w={4} /><Ink d={circ(147, 190, 42)} at={26} dur={12} w={3} /></>}
@@ -71,7 +71,7 @@ const SCENES = {
       <Scammer x={760} y={110} at={10} />
       <Hand x={60} y={590} at={20} size={30} color={VIOLET} weight={700}>🔇 muted to the caller · hears both sides</Hand>
       {b.map((x, i) => <Bubble key={i} x={x.who === 'scam' ? 120 : 60} y={[650, 840, 1050, 1240][i]} w={880} h={[130, 140, 130, 110][i]} at={x.at} size={32} text={x.show}
-        tail={x.who === 'scam' ? 'right' : 'left'} label={x.who === 'scam' ? 'Caller' : 'Chaukas'} labelColor={x.who === 'scam' ? RED : VIOLET} stroke={x.who === 'scam' ? INK : VIOLET} fill={x.who === 'scam' ? '#fff' : '#f6f3ff'} />)}
+        tail={x.who === 'scam' ? 'right' : 'left'} label={x.who === 'scam' ? 'Caller' : 'cAIll'} labelColor={x.who === 'scam' ? RED : VIOLET} stroke={x.who === 'scam' ? INK : VIOLET} fill={x.who === 'scam' ? '#fff' : '#f6f3ff'} />)}
       {b[1] && <><Btn x={60} y={1410} w={110} h={46} label="paise" color={RED} at={b[1].at + 30} size={24} /><Btn x={180} y={1410} w={160} h={46} label="jaldbaazi" color={AMBER} at={b[1].at + 40} size={24} /><Btn x={350} y={1410} w={210} h={46} label="baat chhupana" color={RED} at={b[1].at + 50} size={24} /></>}
       {b[2] && <Btn x={570} y={1410} w={200} h={46} label="code word?" color={VIOLET} at={b[2].at + 10} size={24} />}
       {b[3] && <Btn x={60} y={1466} w={170} h={46} label="pushback!" color={RED} at={b[3].at + 20} size={24} />}
@@ -97,7 +97,7 @@ const SCENES = {
       <Screen at={10} lines={[['My phone', 40, { size: 22, c: '#777' }]]} />
       <Ink d={rr(8, 90, 278, 330, 24)} at={14} dur={12} w={6} color={RED} fill="#fff1f1" />
       <Ink d={ICON.shield(44, 132, 0.3)} at={20} dur={8} w={4} color={VIOLET} />
-      <Hand x={68} y={142} at={22} size={22} weight={700} color={VIOLET}>Chaukas · now</Hand>
+      <Hand x={68} y={142} at={22} size={22} weight={700} color={VIOLET}>cAIll · now</Hand>
       <Hand x={26} y={200} at={26} size={34} weight={700}>{'Dadu ko\nfraud call aaya'}</Hand>
       <Hand x={26} y={300} at={40} size={22}>{'+91 70119 48215\nverify nahi hone de raha'}</Hand>
       <Btn x={26} y={440} w={240} h={64} label="Call Dadu" color={GREEN} at={54} size={30} />
@@ -118,11 +118,11 @@ const SCENES = {
     <Hand x={540} y={560} anchor="middle" at={4} size={54} color="#666">Part 2</Hand>
     <Shield x={540} y={790} s={2.2} at={10} />
     <Hand x={540} y={1060} anchor="middle" at={24} size={84} weight={700}>What I built:</Hand>
-    <Hand x={540} y={1190} anchor="middle" at={34} size={124} weight={700} color={VIOLET}>Chaukas</Hand>
+    <Hand x={540} y={1190} anchor="middle" at={34} size={124} weight={700} color={VIOLET}>cAIll</Hand>
     <Ink d="M300 1220 C 450 1236, 640 1232, 790 1214" at={56} dur={16} w={24} color={HIL} />
   </Svg>,
   'f-intro': () => <Svg>
-    <Head n="1" title="Chaukas" sub={'A voice-first assistant for\nanyone with a phone + SIM'} />
+    <Head n="1" title="cAIll" sub={'A voice-first assistant for\nanyone with a phone + SIM'} />
     {['हिंदी', 'English', 'Hinglish'].map((l, i) => <g key={l}><Ink d={rr(90 + i * 285, 440, 250, 90, 20)} at={40 + i * 8} dur={10} w={5} fill={HIL} /><Hand x={215 + i * 285} y={500} anchor="middle" at={46 + i * 8} size={44} weight={700}>{l}</Hand></g>)}
     <Phone x={375} y={590} at={8}>
       <Screen at={20} lines={[['Namaste, Dadu ji', 50, { size: 32, b: 1 }]]} />
@@ -139,7 +139,7 @@ const SCENES = {
       <Screen at={22} lines={[['Naam', 40, { size: 22, c: '#777' }], ['Dadu', 76, { size: 32, b: 1 }], ['Bhasha', 124, { size: 22, c: '#777' }], ['Hinglish', 160, { size: 32, b: 1 }], ['Family ke 3 number', 208, { size: 22, c: '#777' }], ['Rahul  98765 43210', 246, { size: 26 }], ['Priya  91234 56780', 284, { size: 26 }], ['Sunil  99887 76655', 322, { size: 26 }], ['Family code word', 370, { size: 22, c: '#777' }], ['● ● ● ● ●', 408, { size: 30, b: 1 }]]} />
       <Btn x={10} y={470} w={274} h={60} label="Bolkar setup karein" color={VIOLET} at={70} size={26} />
     </Phone>
-    <Bubble x={60} y={1270} w={680} h={110} at={90} size={32} text="Number hai 9 8 7 6 5 4 3 2 1 0. Sahi?" label="Chaukas" labelColor={VIOLET} stroke={VIOLET} fill="#f6f3ff" />
+    <Bubble x={60} y={1270} w={680} h={110} at={90} size={32} text="Number hai 9 8 7 6 5 4 3 2 1 0. Sahi?" label="cAIll" labelColor={VIOLET} stroke={VIOLET} fill="#f6f3ff" />
     <Bubble x={760} y={1290} w={170} h={90} at={130} size={34} text="Haan" label="Dadu" tail="right" />
   </Svg>,
   'f-voice': () => <Svg>
@@ -189,7 +189,7 @@ const SCENES = {
   </Svg>,
   'f-verify': () => <Svg>
     <Head n="7" title="Verify like family would" />
-    <Bubble x={60} y={320} w={700} h={110} at={20} size={34} text="Family ka code word bataiye." label="Chaukas" labelColor={VIOLET} stroke={VIOLET} fill="#f6f3ff" />
+    <Bubble x={60} y={320} w={700} h={110} at={20} size={34} text="Family ka code word bataiye." label="cAIll" labelColor={VIOLET} stroke={VIOLET} fill="#f6f3ff" />
     <Bubble x={420} y={500} w={420} h={100} at={46} size={34} text="Uh… mango?" label="Caller" tail="right" />
     <Ink d={ICON.cross(300, 550, 1.2)} at={70} dur={10} w={9} color={RED} />
     <Phone x={375} y={690} h={520} at={10}>
@@ -213,7 +213,7 @@ const SCENES = {
   'f-takeover': () => <Svg>
     <Head n="9" title="You're always in charge" />
     <Bubble x={60} y={320} w={560} h={100} at={20} size={36} text="Mujhe baat karni hai" label="Dadu" />
-    <Bubble x={60} y={490} w={880} h={140} at={50} size={32} text="Dhyan dijiye: yeh paise maang raha hai. OTP ya paise mat dijiye." label="Chaukas → only Dadu" labelColor={VIOLET} stroke={VIOLET} fill="#f6f3ff" />
+    <Bubble x={60} y={490} w={880} h={140} at={50} size={32} text="Dhyan dijiye: yeh paise maang raha hai. OTP ya paise mat dijiye." label="cAIll → only Dadu" labelColor={VIOLET} stroke={VIOLET} fill="#f6f3ff" />
     <Phone x={375} y={720} h={540} at={8}>
       <Screen at={18} lines={[['Aap line pe hain', 50, { size: 28, b: 1, c: GREEN }]]} />
       <Btn x={10} y={320} w={274} h={70} label="Mujhe baat karni hai" color={GREEN} at={30} size={26} />
@@ -231,7 +231,7 @@ const SCENES = {
   </Svg>,
   'f-everyone': () => <Svg>
     <Head n="11" title="Built for Dadu" />
-    <Bubble x={60} y={320} w={700} h={100} at={20} size={36} text="Maaf kijiye, phir se boliye?" label="Chaukas" labelColor={VIOLET} stroke={VIOLET} fill="#f6f3ff" />
+    <Bubble x={60} y={320} w={700} h={100} at={20} size={36} text="Maaf kijiye, phir se boliye?" label="cAIll" labelColor={VIOLET} stroke={VIOLET} fill="#f6f3ff" />
     <Btn x={90} y={500} w={400} h={190} label="Haan" color={GREEN} at={50} size={72} />
     <Btn x={530} y={500} w={400} h={190} label="Nahi" color={RED} at={58} size={72} />
     <Hand x={90} y={790} at={80} size={36} lh={1.4}>{'haan, haanji, theek hai, nahi, mat…\nnumbers read back digit by digit'}</Hand>
@@ -245,7 +245,7 @@ const SCENES = {
   </Svg>,
   montage: ({ b, f }) => {
     const cur = b.findLast(x => f >= x.at) || b[0], at = cur.at, last = cur === b.at(-1)
-    const say = ['Chaukas, tum utha lo!', 'Haan, tum baat karo.', 'Pehle tum poocho!', 'Code word poochna!', 'Haan, tum baat karo.'][cur.person]
+    const say = ['cAIll, tum utha lo!', 'Haan, tum baat karo.', 'Pehle tum poocho!', 'Code word poochna!', 'Haan, tum baat karo.'][cur.person]
     return <Svg key={cur.person}>
       <Bubble x={140} y={150} w={800} h={100} at={at + 10} size={42} text={say} />
       <Person kind={cur.person} x={540} y={490} s={1.35} at={at} />
@@ -265,10 +265,10 @@ const SCENES = {
     <Dadu x={330} y={1150} w={420} at={30} />
     <Svg>
       <Shield x={540} y={380} s={2} at={4} />
-      <Hand x={540} y={660} anchor="middle" at={16} size={140} weight={700}>Chaukas</Hand>
-      <Hand x={540} y={780} anchor="middle" at={36} size={56} color={VIOLET} weight={700} lh={1.3}>{'Anjaan call?\nChaukas se baat karwao.'}</Hand>
+      <Hand x={540} y={660} anchor="middle" at={16} size={140} weight={700}>cAIll</Hand>
+      <Hand x={540} y={780} anchor="middle" at={36} size={56} color={VIOLET} weight={700} lh={1.3}>{'Anjaan call?\ncAIll se baat karwao.'}</Hand>
       <Hand x={540} y={980} anchor="middle" at={56} size={38} lh={1.4}>{'Voice-first scam call guard\nहिंदी · English · Hinglish'}</Hand>
-      <Hand x={540} y={1110} anchor="middle" at={70} size={38} color="#1d4ed8">github.com/SourishAFK/chaukas</Hand>
+      <Hand x={540} y={1110} anchor="middle" at={70} size={38} color="#1d4ed8">github.com/SourishAFK/caill</Hand>
       <Ink d={ICON.heart(820, 1230, 0.5)} at={60} dur={12} color={RED} fill={RED} />
     </Svg>
   </>,

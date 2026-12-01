@@ -1,12 +1,12 @@
-# Chaukas · a voice-first AI that picks up scam calls for you
+# cAIll · a voice-first AI that picks up scam calls for you
 
 > Anjaan number hai, main baat kar loon?
 
-Chaukas is a personal voice assistant for anyone with a phone and a SIM. Its first skill: **it answers unknown calls for you, talks to the caller, and catches the scam** by doing what a scammer can't survive: verification. It asks for the family code word, checks the number on a saved or official line, and tells you in one sentence what it found.
+cAIll is a personal voice assistant for anyone with a phone and a SIM. Its first skill: **it answers unknown calls for you, talks to the caller, and catches the scam** by doing what a scammer can't survive: verification. It asks for the family code word, checks the number on a saved or official line, and tells you in one sentence what it found.
 
 It is built for people like my grandfather, who doesn't trust technology and doesn't know how to cut a call. Everything works **by voice alone**, in **Hindi, English and Hinglish**, with big Haan / Nahi buttons as a backup.
 
-**Pitch deck:** [docs/Chaukas-pitch-deck.pdf](docs/Chaukas-pitch-deck.pdf) · **Demo film source:** [video/](video/) (Remotion: marker-on-paper story, Kokoro voices in Hindi and English, synthesised score)
+**Pitch deck:** [docs/cAIll-pitch-deck.pdf](docs/cAIll-pitch-deck.pdf) · **Demo film source:** [video/](video/) (Remotion: marker-on-paper story, Kokoro voices in Hindi and English, synthesised score)
 
 ## Run it (one command)
 

@@ -36,8 +36,8 @@ const gap = s => new Float32Array(Math.round(RATE * s))
 const concat = parts => { const out = new Float32Array(parts.reduce((n, p) => n + p.length, 0)); let o = 0; for (const p of parts) { out.set(p, o); o += p.length } return out }
 
 fs.mkdirSync('public/vo', { recursive: true })
-if (!process.argv.includes('--reuse')) for (const [i, b] of BEATS.entries()) {
-  if (!b.who) continue
+for (const [i, b] of BEATS.entries()) {
+  if (!b.who || (process.argv.includes('--reuse') && fs.existsSync(file(i)))) continue
   let audio
   if (b.who === 'narr') {
     const parts = []
@@ -56,7 +56,7 @@ const beats = BEATS.map((b, i) => {
   const voice = b.who ? file(i).replace('public/', '') : null
   const vdur = voice ? Math.ceil(((fs.statSync(file(i)).size - 44) / 2 / RATE) * FPS) : 0
   const dur = Math.max(Math.round((b.hold || 0) * FPS), vdur + Math.round((b.gap ?? 0.4) * FPS))
-  const sub = b.who === 'narr' ? b.say.replace(/\[\[[^|\]]*\|([^\]]+)\]\]/g, '$1') : undefined
+  const sub = b.subText ?? (b.who !== 'narr' ? undefined : b.say.replace(/\[\[[^|\]]*\|([^\]]+)\]\]/g, '$1'))
   const beat = { ...b, i, start: t, dur, voice, vdur, sub }
   t += dur
   return beat

@@ -1,11 +1,11 @@
 {
-  "name": "chaukas-film",
+  "name": "caill-film",
   "private": true,
   "type": "module",
   "scripts": {
     "voice": "node timeline.mjs && node music.mjs",
     "studio": "remotion studio src/index.jsx",
-    "render": "remotion render src/index.jsx Film out/chaukas-film.mp4 --concurrency=3"
+    "render": "remotion render src/index.jsx Film out/caill-film.mp4 --concurrency=3"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.524",

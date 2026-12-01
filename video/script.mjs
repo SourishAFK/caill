@@ -21,7 +21,7 @@ export const BEATS = [
   { scene: 'moral', hold: 5.4, cap: "Dadu didn't have to learn technology.\nThis time, technology learned Dadu." },
   // ---------------- PART 2 · THE BUILD ----------------
   { scene: 'p2title', hold: 1.8, cap: 'Part 2 · What I built' },
-  { scene: 'f-intro', who: 'narr', say: 'This is Chaukas: a voice-first assistant for anyone with a phone and a SIM. Hindi, English or Hinglish.' },
+  { scene: 'f-intro', who: 'narr', subText: 'This is cAIll: a voice-first assistant for anyone with a phone and a SIM. Hindi, English or Hinglish.', say: 'This is call, with A.I. inside: a voice-first assistant for anyone with a phone and a SIM. Hindi, English or Hinglish.' },
   { scene: 'f-setup', who: 'narr', say: 'Setup is a conversation: name, language, three family numbers, and a secret code word. Numbers are read back, digit by digit.' },
   { scene: 'f-voice', who: 'narr', say: 'It can learn your voice in thirty seconds. Encrypted, used only on your calls, and deleted when you say, [[मेरी आवाज़ डिलीट करो|meri awaaz delete karo]].' },
   { scene: 'f-incoming', who: 'narr', say: 'Unknown number? It asks first, and picks up only on [[हाँ|haan]]. You hear both sides, live, muted to the caller.' },
@@ -40,7 +40,7 @@ export const BEATS = [
   { scene: 'montage', who: 'chaukas', say: 'पहले, फ़ैमिली का कोड वर्ड बताइए।', show: 'Pehle, family ka code word bataiye.', person: 4, sfx: 'hangup', gap: 1.0 },
   { scene: 'tag', hold: 3.2, cap: "Don't hang up on unknown calls.\nHand them over." },
   { scene: 'tag', hold: 3.4, cap: 'Tonight, set a family code word.' },
-  { scene: 'end', who: 'chaukas', say: 'चौकस। अनजान कॉल? चौकस से बात करवाओ।', show: 'Chaukas. Anjaan call? Chaukas se baat karwao.', gap: 1.7 },
+  { scene: 'end', who: 'chaukas', say: 'अनजान कॉल? पहले एआई से बात करवाओ।', show: 'Anjaan call? Pehle AI se baat karwao.', gap: 1.7 },
 ]
 // Kokoro voices: the Hindi ones are loaded from ./voices (downloaded from the official Kokoro-82M ONNX repo)
 export const VOICES = {

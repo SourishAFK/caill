@@ -18,4 +18,4 @@ http.createServer((req, res) => api(req, res, async () => {
   } catch {
     res.writeHead(200, { 'content-type': TYPES['.html'] }).end(await readFile(join(DIST, 'index.html')))
   }
-})).listen(PORT, () => console.log(`Chaukas running on http://localhost:${PORT}`))
+})).listen(PORT, () => console.log(`cAIll running on http://localhost:${PORT}`))
